@@ -1,0 +1,10 @@
+services:
+  vnstat-graph:
+    build: .
+    environment:
+      VNSTAT_INTERFACE: ${VNSTAT_INTERFACE:?Set VNSTAT_INTERFACE to the monitored interface}
+    ports:
+      - "127.0.0.1:8160:8160"
+    volumes:
+      - "${VNSTAT_DATABASE_DIR:-/var/lib/vnstat}:/var/lib/vnstat:ro"
+      - "/etc/localtime:/etc/localtime:ro"

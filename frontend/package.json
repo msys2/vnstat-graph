@@ -1,0 +1,13 @@
+{
+  "name": "vnstat-graph-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server --bind 127.0.0.1 --directory ../app \"${PORT:-5173}\"",
+    "vendor": "node vendor.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/roboto": "5.3.1",
+    "echarts": "6.1.0"
+  }
+}

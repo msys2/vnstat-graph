@@ -1,0 +1,9 @@
+*
+!app/
+!app/index.html
+!app/static/
+!app/static/**
+!container/
+!container/**
+!LICENSES/
+!LICENSES/**

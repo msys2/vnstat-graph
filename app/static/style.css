@@ -1,0 +1,151 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+@font-face {
+    font-family: Roboto;
+    src: url("vendor/roboto/roboto-latin-wght-normal.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light;
+    font-family: Roboto, system-ui, sans-serif;
+    background: var(--page);
+    color: var(--text);
+    --page: #fff;
+    --text: #212529;
+    --surface: #f5f6f7;
+    --border: #d9dee2;
+    --accent: #005db5;
+    --selected-text: #424b54;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --page: #161a20;
+        --text: #e4e9ef;
+        --surface: #222832;
+        --border: #465160;
+        --accent: #91bfff;
+        --selected-text: #e4e9ef;
+    }
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+}
+
+.container {
+    width: min(100% - 2rem, 930px);
+    margin-inline: auto;
+}
+
+.header {
+    background: var(--surface);
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    margin-bottom: 25px;
+}
+
+h1 {
+    margin: 0;
+    padding: 11px 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+button {
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.summary:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+}
+
+.summary dt { font-size: 0.875rem; }
+
+.summary dd {
+    margin: 0.15rem 0 0;
+    font-weight: 600;
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+}
+
+.tabs button {
+    margin-bottom: -1px;
+    padding: 0.6rem clamp(0.4rem, 1.5vw, 1rem);
+    border: 1px solid transparent;
+    border-radius: 4px 4px 0 0;
+    background: none;
+    color: var(--accent);
+}
+
+.tabs button:hover { background: var(--surface); }
+
+.tabs button[aria-selected="true"] {
+    border-color: var(--border) var(--border) var(--page);
+    background: var(--page);
+    color: var(--selected-text);
+}
+
+.chart-panel { padding: 1rem 0; }
+
+.chart-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.chart-heading h2 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.reset-zoom {
+    flex: none;
+    inline-size: max-content;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.chart { height: 290px; }
+
+/* The chart is 2rem narrower than the viewport. Match its 600px breakpoint. */
+@media (max-width: calc(600px + 2rem)) {
+    .chart {
+        height: 350px;
+        overflow: clip;
+    }
+}
+
+.notice {
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--surface);
+}
