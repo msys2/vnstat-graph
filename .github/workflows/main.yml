@@ -40,7 +40,7 @@ jobs:
           persist-credentials: false
       - name: Build image
         run: |
-          docker build --pull --tag "$IMAGE" \
+          docker build --pull --provenance=false --tag "$IMAGE" \
             --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" .
       - name: Log in to GitHub Container Registry
         env:
