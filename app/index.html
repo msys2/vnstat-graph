@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>Network Traffic</title>
-    <link rel="stylesheet" href="./static/style.css?v=2">
-    <script type="module" src="./static/dashboard.js"></script>
+    <link rel="stylesheet" href="./static/style.css?v=3">
+    <script type="module" src="./static/dashboard.js?v=2"></script>
 </head>
 <body>
     <header class="header">
@@ -21,10 +21,7 @@
         </section>
         <template id="chart-template">
             <div class="chart-panel" role="tabpanel">
-                <div class="chart-heading">
-                    <h2></h2>
-                    <button type="button" class="reset-zoom" aria-label="Reset zoom">Reset</button>
-                </div>
+                <h2></h2>
                 <div class="chart" role="img"></div>
                 <p class="notice" hidden></p>
             </div>

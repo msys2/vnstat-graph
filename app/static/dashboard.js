@@ -199,9 +199,6 @@ async function showChart(panel, period, rows) {
 
     charts.set(element, chart);
     observer.observe(element);
-    panel.querySelector(".reset-zoom").addEventListener("click", () => {
-        chart.dispatchAction({ type: "dataZoom", dataZoomId: "range", start: 0, end: 100 });
-    });
 }
 
 function renderSummary({ totals, created }) {
@@ -251,7 +248,6 @@ function renderCharts(chartData) {
         const chart = panel.querySelector(".chart");
         chart.setAttribute("aria-label", `${period.title} average network traffic in Mbps`);
         chart.hidden = !rows.length;
-        panel.querySelector(".reset-zoom").hidden = !rows.length;
         const notice = panel.querySelector(".notice");
         notice.textContent = `No ${period.title.toLowerCase()} traffic data available.`;
         notice.hidden = Boolean(rows.length);
