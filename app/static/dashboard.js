@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { init as initChart } from "./vendor/echarts/echarts.esm.min.js";
-import { normalizeTraffic, usesCalendarDate } from "./traffic.js";
+import { normalizeTraffic } from "./traffic.js";
 
 const periods = [
     { key: "fiveminute", title: "5-minute", axisName: "Time", dateLength: 16 },
@@ -99,17 +99,13 @@ async function showChart(panel, period, rows) {
             initialRange.startValue = recentStart;
         }
     }
-    const utcDateTime = (value) => new Date(value).toISOString().slice(0, 16)
+    const axisLabel = (value) => new Date(value).toISOString().slice(0, period.dateLength)
         .replace("T", " ");
-    const axisLabel = (value) => utcDateTime(value).slice(0, period.dateLength);
-    const timestampLabel = usesCalendarDate(period.key)
-        ? axisLabel
-        : (value) => `${utcDateTime(value)} UTC`;
-    const tooltipLabel = (value) => `${period.axisName}: ${timestampLabel(value)}`;
     const compactLabel = (value) => axisLabel(value).replace(" ", "\n");
     const chart = initChart(element, darkTheme.matches ? "dark" : "default");
     chart.setOption({
         animation: false,
+        // Match the fixed clock used to encode vnStat's calendar fields.
         useUTC: true,
         backgroundColor: "transparent",
         textStyle: { fontFamily: getComputedStyle(element).fontFamily },
@@ -124,7 +120,7 @@ async function showChart(panel, period, rows) {
             trigger: "axis",
             axisPointer: {
                 type: "shadow",
-                label: { formatter: ({ value }) => tooltipLabel(value) },
+                label: { formatter: ({ value }) => `${period.axisName}: ${axisLabel(value)}` },
             },
         },
         xAxis: {
@@ -140,7 +136,7 @@ async function showChart(panel, period, rows) {
             { id: "pan", type: "inside", xAxisIndex: 0, filterMode: "none", ...initialRange },
             {
                 id: "range", type: "slider", xAxisIndex: 0, filterMode: "none",
-                height: 24, bottom: 8, labelFormatter: timestampLabel,
+                height: 24, bottom: 8, labelFormatter: axisLabel,
                 ...initialRange,
             },
         ],
