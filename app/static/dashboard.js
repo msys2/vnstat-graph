@@ -125,7 +125,6 @@ async function showChart(panel, period, rows) {
         },
         xAxis: {
             type: "time",
-            inverse: true,
             name: period.axisName,
             nameLocation: "middle",
             nameGap: 26,
@@ -162,11 +161,10 @@ async function showChart(panel, period, rows) {
                     xAxis: {
                         name: "",
                         splitNumber: 3,
-                        // On the reversed axis, the oldest label sits on the right edge.
                         axisLabel: {
                             formatter: compactLabel,
-                            alignMinLabel: "right",
-                            alignMaxLabel: "left",
+                            alignMinLabel: "left",
+                            alignMaxLabel: "right",
                         },
                     },
                     tooltip: { confine: true },
