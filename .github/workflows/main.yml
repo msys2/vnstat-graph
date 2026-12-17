@@ -3,7 +3,12 @@
 
 name: Check and publish
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 1 * *'
 
 permissions: {}
 
@@ -26,8 +31,10 @@ jobs:
     needs: check
     if: >-
       github.repository == 'msys2/vnstat-graph' &&
-      github.event_name == 'push' &&
-      github.ref == 'refs/heads/main'
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' ||
+       github.event_name == 'schedule' ||
+       github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     permissions:
       contents: read
