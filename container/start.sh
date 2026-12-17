@@ -12,7 +12,7 @@ case "$VNSTAT_INTERFACE" in
 esac
 export VNSTAT_INTERFACE
 
-echo "Exporting vnStat data for $VNSTAT_INTERFACE every minute"
+echo "Exporting vnStat data for $VNSTAT_INTERFACE every five minutes"
 export.sh || true
 
 supercronic -no-reap /etc/dashboard/crontab &

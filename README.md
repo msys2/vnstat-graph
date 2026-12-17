@@ -14,7 +14,7 @@ VNSTAT_INTERFACE=enp0s31f6 docker compose up --build
 Swap `enp0s31f6` for your interface and open <http://127.0.0.1:8160>. The
 container needs read access to your vnStat 2.x database.
 
-Data updates every minute. Reload the page to see the latest numbers.
+Data updates every five minutes. Reload the page to see the latest numbers.
 
 ## Development
 
