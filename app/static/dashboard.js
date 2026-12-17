@@ -118,6 +118,7 @@ async function showChart(panel, period, rows) {
         },
         tooltip: {
             trigger: "axis",
+            renderMode: "richText",
             axisPointer: {
                 type: "shadow",
                 label: { formatter: ({ value }) => `${period.axisName}: ${axisLabel(value)}` },
